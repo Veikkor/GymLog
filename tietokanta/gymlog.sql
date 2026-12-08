@@ -447,3 +447,31 @@ UNION ALL SELECT l.id, g.id, 'S'
 FROM liikkeet l
 JOIN lihasryhmat g ON g.nimi = 'Abs'
 WHERE l.nimi = 'Abdominal Crunch Machine';
+
+CREATE TABLE treenit (
+id INT AUTO_INCREMENT PRIMARY KEY,
+paivamaara DATE NOT NULL,
+treeni_nimi VARCHAR(100) NOT NULL,
+kommentti text
+)
+engine=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE treenin_liikkeet (
+id INT AUTO_INCREMENT PRIMARY KEY,
+treeni_id INT NOT NULL,
+liike_id INT NOT NULL,
+jarjestys INT NOT NULL,
+FOREIGN KEY (treeni_id) REFERENCES treenit(id) ON DELETE CASCADE,
+FOREIGN KEY (liike_id) REFERENCES liikkeet(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE sarjat (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    treenin_liike_id INT NOT NULL,
+    sarjanumero INT NOT NULL,
+    paino_kg DECIMAL(6,2) NOT NULL,
+    toistot INT NOT NULL,
+    FOREIGN KEY (treenin_liike_id)
+        REFERENCES treenin_liikkeet(id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
