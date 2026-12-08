@@ -1,0 +1,126 @@
+Perusidea
+    Sovellukseen voi tallentaa treenejä ja sovellus kertoo mitä lihaksia treenissä on 
+    tehty. Aikasempia treenejä voi myös tarkastella ja katsoa esim mitä lihaksia 
+    ollaan trenattu parhaiten viimeisen kuukauden aikana. Ohjelma on erityisen hyvä 
+    salilla käyville jotka haluavat pitää muistia treeneistänsä ja esim. jos haluaa 
+    optimoida treenin jotta saa mahdollisimman hyvin lihakset treenattua
+
+Koodi
+    - html/css, mysql, php
+    - Treenit tallennetaan mysql tietokantaan
+
+Toiminnot
+    Must:
+        Tietokanta johon tallentuu kaikki treenit ja niissä tehdyt lihakset, sarjat, toistot, tiering, yms.
+        Treenien syöttö
+        Ohjelma joka kertoo mitä lihaksia treenissä treenattiin, määrittelen jokaiselle laitteelle mitä lihasta treenaa ja kuinka tehokkaasti
+    Should:
+        Treenihistorian näyttäminen
+        Kuukausittaisten treenien yhteisveto
+        last 1 month, last 3months, last 6 months, Yms.
+    Could:
+        Lisätilastoja esim. päivästreaks, personal bests, yms
+        Visuaalinen lihasten treenausjuttu
+        kirjautuminen
+
+Käyttäjätarinat
+    - Treenaajana haluan helppo käyttöisen ohjelman, jotta voin kirjata tuloksia salilla
+    - Kuntoilijana haluan nähdä mitä lihaksia treenaan ja kuinka hyvin, jotta voin optimoida treenini
+    - Kuntoilijana haluan nähdä tilastoja harjoituksistani, jotta voin seurata kehitystäni
+    - Treenaajana haluan kirjata salilla käyntini, jotta voin katsoa kuinka usein käyn salilla
+    - Treenaajana haluan kirjata käyntini, jotta voin nähdä salihistoriani
+
+Toimintalogiikka
+
+
+Treenin lisääminen
+    1. Käyttäjä avaa GymLogin etusivun.
+    2. Käyttäjä valitsee toiminnon, jolla lisätään uusi treeni.
+    3. Käyttäjä antaa treenille päivämäärän ja nimen.
+    4. Käyttäjä valitsee treeniin haluamansa liikkeet valmiista liikepankista.
+    5. Käyttäjä lisää jokaiselle liikkeelle sarjat.
+    6. Jokaiselle sarjalle tallennetaan paino ja toistojen määrä.
+    7. Käyttäjä tallentaa treenin.
+    8. Treeni ja sen tiedot tallentuvat tietokantaan.
+
+Treenien tarkastelu
+
+    1. Käyttäjä avaa treenihistorian.
+    2. Sovellus hakee tallennetut treenit tietokannasta.
+    3. Käyttäjä valitsee haluamansa treenin.
+    4. Sovellus näyttää treenin liikkeet ja niiden sarjat, painot sekä toistot.
+
+Treenin poistaminen
+
+    1.Käyttäjä valitsee treenihistoriasta poistettavan treenin.
+    2. Käyttäjä painaa poistopainiketta.
+    3. Sovellus pyytää vahvistamaan poiston.
+    4. Treeni poistetaan tietokannasta.
+    5. Myös kyseiseen treeniin liittyvät liikkeet ja sarjat poistuvat.
+
+Lihasryhmien seuranta
+
+    1. Käyttäjä avaa tilastot.
+    2. Sovellus hakee treeneihin liittyvät liikkeet ja niiden lihasryhmät.
+    3. Sovellus laskee, kuinka usein eri lihasryhmiä on harjoiteltu valitulla aikavälillä.
+    4. Käyttäjä näkee lihasryhmien harjoittelumäärät esimerkiksi kuukauden ajalta.
+
+
+Tietokanta on nimeltään gymlog. 
+Taulut:
+
+1. 
+    CREATE TABLE treenit (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    paivamaara DATE NOT NULL,
+    treeni_nimi VARCHAR(100) NOT NULL,
+    kommentti text
+    )
+2. 
+    CREATE TABLE treenin_liikkeet (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    treeni_id INT NOT NULL,
+    liike_id INT NOT NULL,
+    jarjestys INT NOT NULL,
+    FOREIGN KEY (treeni_id) REFERENCES treenit(id) ON DELETE CASCADE,
+    FOREIGN KEY (liike_id) REFERENCES liikkeet(id)
+    )
+3.
+    CREATE TABLE sarjat (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    treenin_liike_id INT NOT NULL,
+    sarjanumero INT NOT NULL,
+    paino_kg DECIMAL(6,2) NOT NULL,
+    toistot INT NOT NULL,
+    FOREIGN KEY (treenin_liike_id)
+        REFERENCES treenin_liikkeet(id) ON DELETE CASCADE
+    )
+4. 
+    CREATE TABLE liike_lihasryhmat (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    liike_id INT NOT NULL,
+    lihasryhma_id INT NOT NULL,
+    tier ENUM('S', 'A', 'B', 'C', 'D') NOT NULL,
+    FOREIGN KEY (liike_id)
+        REFERENCES liikkeet(id),
+    FOREIGN KEY (lihasryhma_id)
+        REFERENCES lihasryhmat(id),
+    UNIQUE (liike_id, lihasryhma_id)
+    )
+5. 
+    CREATE TABLE liikkeet (
+    id INT AUTO_INCREMENT,
+    nimi VARCHAR(100) NOT NULL UNIQUE,
+    PRIMARY KEY (id)
+    ) 
+6. 
+    CREATE TABLE Lihasryhmat (
+    id INT AUTO_INCREMENT,
+    nimi VARCHAR(50) NOT NULL,
+    PRIMARY KEY (id)
+    )
+
+Käyttöliittymä
+    sivuista tulee minimalistiset ja helposti ymmärrettävät.
+    Pyrin saamaan etusivulle mahdollisimman paljon tietoa ja yhteenvetoja 
+    jotta sovelluksen käyttö on mahdollisimman simppeliä ja helppoa.

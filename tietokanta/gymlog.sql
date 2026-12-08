@@ -466,12 +466,11 @@ FOREIGN KEY (liike_id) REFERENCES liikkeet(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE sarjat (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    treenin_liike_id INT NOT NULL,
-    sarjanumero INT NOT NULL,
-    paino_kg DECIMAL(6,2) NOT NULL,
-    toistot INT NOT NULL,
-    FOREIGN KEY (treenin_liike_id)
-        REFERENCES treenin_liikkeet(id)
-        ON DELETE CASCADE
+id INT AUTO_INCREMENT PRIMARY KEY,
+treenin_liike_id INT NOT NULL,
+sarjanumero INT NOT NULL,
+paino_kg DECIMAL(6,2) NOT NULL,
+toistot INT NOT NULL,
+FOREIGN KEY (treenin_liike_id)
+    REFERENCES treenin_liikkeet(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
