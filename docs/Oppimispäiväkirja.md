@@ -5,7 +5,10 @@ Mitä opin: Opin tietokannan rakentamisesta paljon
 Ongelmat ja ratkaisut: Tietokannan rakentaminen oikein
 
 Ke 9.12.
-
+tunnit: 8
+Mitä tein: Aloin rakentamaan etusivua/dashboardia ja aloin tekemään css-tyyliä eri kohdille html-koodin edetessä. Lisäsin myös digitaalisen kellon javascriptillä
+Mitä opin: Opin paljon css-koodin kirjoittamisesta ja html-koodin rakentamisesta fiksuksi
+Ongelmat ja ratkaisut: Oli paljon ongelmia css-tyylittelyjen kanssa, mutta lopulta sain aikalailla kaiken korjattua
 
 
 Yhteenveto
