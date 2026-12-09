@@ -1,0 +1,60 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+main {
+    width: 100%;
+    padding: 40px 30px;
+}
+body {
+    background-color: #101522;
+    color: #f1f2fa;
+    font-family: 'Manrope', sans-serif;
+    min-height: 100vh;
+}
+.recent-workouts {
+}
+.recent-workouts h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+.workout-card {
+    background-color: #1b2435;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border-width: 1px;
+    border-style: solid;
+    border-color: #3a4a6a;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 350px;
+    transition: 0.2s;
+}
+.workout-card:hover {
+    background-color: #222e42;
+    border-color: #5a6796;
+    transform: translateY(-3px);
+}
+.workout-card h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+.workout-card p {
+    color: #929bb1;
+    font-size: 13px;
+}
+.workout-card span {
+    color: #a18bff;
+    font-size: 13px;
+    font-weight: bold;
+}
+.dashboard-content {
+    display: grid;
+    grid-template-columns: minmax(350px, 1fr) 2fr;    
+    gap: 30px;
+    margin-top: 40px;
+}
