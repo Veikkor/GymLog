@@ -31,39 +31,34 @@ Käyttäjätarinat
     - Treenaajana haluan kirjata käyntini, jotta voin nähdä salihistoriani
 
 Toimintalogiikka
+    Treenin lisääminen
+        1. Käyttäjä avaa GymLogin etusivun.
+        2. Käyttäjä valitsee toiminnon, jolla lisätään uusi treeni.
+        3. Käyttäjä antaa treenille päivämäärän ja nimen.
+        4. Käyttäjä valitsee treeniin haluamansa liikkeet valmiista liikepankista.
+        5. Käyttäjä lisää jokaiselle liikkeelle sarjat.
+        6. Jokaiselle sarjalle tallennetaan paino ja toistojen määrä.
+        7. Käyttäjä tallentaa treenin.
+        8. Treeni ja sen tiedot tallentuvat tietokantaan.
 
+    Treenien tarkastelu
+        1. Käyttäjä avaa treenihistorian.
+        2. Sovellus hakee tallennetut treenit tietokannasta.
+        3. Käyttäjä valitsee haluamansa treenin.
+        4. Sovellus näyttää treenin liikkeet ja niiden sarjat, painot sekä toistot.
 
-Treenin lisääminen
-    1. Käyttäjä avaa GymLogin etusivun.
-    2. Käyttäjä valitsee toiminnon, jolla lisätään uusi treeni.
-    3. Käyttäjä antaa treenille päivämäärän ja nimen.
-    4. Käyttäjä valitsee treeniin haluamansa liikkeet valmiista liikepankista.
-    5. Käyttäjä lisää jokaiselle liikkeelle sarjat.
-    6. Jokaiselle sarjalle tallennetaan paino ja toistojen määrä.
-    7. Käyttäjä tallentaa treenin.
-    8. Treeni ja sen tiedot tallentuvat tietokantaan.
+    Treenin poistaminen
+        1.Käyttäjä valitsee treenihistoriasta poistettavan treenin.
+        2. Käyttäjä painaa poistopainiketta.
+        3. Sovellus pyytää vahvistamaan poiston.
+        4. Treeni poistetaan tietokannasta.
+        5. Myös kyseiseen treeniin liittyvät liikkeet ja sarjat poistuvat.
 
-Treenien tarkastelu
-
-    1. Käyttäjä avaa treenihistorian.
-    2. Sovellus hakee tallennetut treenit tietokannasta.
-    3. Käyttäjä valitsee haluamansa treenin.
-    4. Sovellus näyttää treenin liikkeet ja niiden sarjat, painot sekä toistot.
-
-Treenin poistaminen
-
-    1.Käyttäjä valitsee treenihistoriasta poistettavan treenin.
-    2. Käyttäjä painaa poistopainiketta.
-    3. Sovellus pyytää vahvistamaan poiston.
-    4. Treeni poistetaan tietokannasta.
-    5. Myös kyseiseen treeniin liittyvät liikkeet ja sarjat poistuvat.
-
-Lihasryhmien seuranta
-
-    1. Käyttäjä avaa tilastot.
-    2. Sovellus hakee treeneihin liittyvät liikkeet ja niiden lihasryhmät.
-    3. Sovellus laskee, kuinka usein eri lihasryhmiä on harjoiteltu valitulla aikavälillä.
-    4. Käyttäjä näkee lihasryhmien harjoittelumäärät esimerkiksi kuukauden ajalta.
+    Lihasryhmien seuranta
+        1. Käyttäjä avaa tilastot.
+        2. Sovellus hakee treeneihin liittyvät liikkeet ja niiden lihasryhmät.
+        3. Sovellus laskee, kuinka usein eri lihasryhmiä on harjoiteltu valitulla aikavälillä.
+        4. Käyttäjä näkee lihasryhmien harjoittelumäärät esimerkiksi kuukauden ajalta.
 
 
 Tietokanta on nimeltään gymlog. 
@@ -124,3 +119,36 @@ Käyttöliittymä
     sivuista tulee minimalistiset ja helposti ymmärrettävät.
     Pyrin saamaan etusivulle mahdollisimman paljon tietoa ja yhteenvetoja 
     jotta sovelluksen käyttö on mahdollisimman simppeliä ja helppoa.
+
+Backlog
+    Projektityön tehtävälista
+    
+    BACKLOG
+    - Should: Kuukausittainen treenien yhteenveto (3h~)
+    - Treenihistorian näyttäminen (3h~)
+    - Last 1 month, last 3 months, last 6 months, yms. (3h~)
+    - Lisätilastoja esim. päivästreaks, personal bests, yms. (3h~)
+    - Visuaalinen lihasten treenausjuttu (3h~)
+    - Kirjautuminen (3–6h~)
+    
+    TODO
+    - HTML-koodi tietojen syöttösivu ja lomake (3h)
+    - HTML-koodi treenihistorialle (3h)
+    - HTML-koodi lihasryhmien seurannalle (3h)
+    - PHP tekeminen (2h)
+    - Mahdollisten kuvien lisääminen (15 min)
+    
+    DOING
+    - Oppimispäiväkirjan ylläpito
+    - HTML-koodi etusivulle (3h)
+    - CSS-tyylin tekeminen (2h)
+   
+   DONE
+    - Harjoitusprojektin aiheen keksiminen
+    - Pohjan teko (30 min)
+    - Tietokannan rakentaminen (4–6h)
+    - Saliliikkeiden määritteleminen (1h)
+    - Suunnitelma (1h)
+    - Oppimispäiväkirja (10 min)
+    AI-käyttö
+    - Tietokannan rakentamiseen
