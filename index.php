@@ -1,3 +1,6 @@
+<?php
+require_once "php/dashboard.php";
+?>
 <!doctype html>
 <html lang="en">
 <head>
@@ -38,7 +41,7 @@
         <section class="overview">
             <div class="stat-card">
                 <h3>Total Workouts</h3>
-                <p>42</p>
+                <p><?php echo $treenit_yhteensa; ?></p>
             </div>
             <div class="stat-card">
                 <h3>Total Sets</h3>
