@@ -10,6 +10,16 @@ Mitä tein: Aloin rakentamaan etusivua/dashboardia ja aloin tekemään css-tyyli
 Mitä opin: Opin paljon css-koodin kirjoittamisesta ja html-koodin rakentamisesta fiksuksi
 Ongelmat ja ratkaisut: Oli paljon ongelmia css-tyylittelyjen kanssa, mutta lopulta sain aikalailla kaiken korjattua
 
+To 10.12.
+Tunnit: 6
+Mitä tein: Tein dashboardin html rakenteen suurinpiirtein valmiiksi ja aloin lisäilemään php hakuja ja tekemään gymlogista oikeasti toimivan
+Mitä opin: html-koodista lisää ja php-tietokanta yhteyden tekemisestä
+Ongelmat ja ratkaisut: xamppi rupes jotain vittuilemaan ja ei suostunut enää avaamaan sivuja
+
+
+
+
+
 
 Yhteenveto
 Mitä opin kokonaisuudessaan:
