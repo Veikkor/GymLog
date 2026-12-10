@@ -116,7 +116,7 @@
         </div>
         </main>
     <footer>
-        <p>&copy; 2024 GymLog. All rights reserved.</p>
+        <p>&copy; 2026 GymLog. All rights reserved.</p>
     </footer>
 <script src="jahva/ebg.js"></script>
 </body>

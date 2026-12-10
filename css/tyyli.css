@@ -71,6 +71,48 @@ body {
     margin-top: 40px;
     align-items: stretch;
 }
+.overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+    align-items: stretch;
+}
+
+
+
+
+
+
+
+.stat-card {
+    background-color: #1b2435;
+    padding: 25px;
+    border: 1px solid #3a4a6a;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+.stat-card:hover {
+    background-color: #222e42;
+    border-color: #5a6796;
+    transform: translateY(-3px);
+}
+.stat-card h3 {
+    color: #929bb1;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+.stat-card p {
+    color: #a18bff;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+
+
+
+
+
 
 
 .recent-workouts,
@@ -80,6 +122,10 @@ body {
     border: 1px solid #303b50;
     border-radius: 15px;
 }
+
+
+
+
 
 
 
@@ -328,5 +374,8 @@ footer {
 
     nav a {
         font-size: 12px;
+    }
+    .stats-container {
+    grid-template-columns: 1fr;
     }
 }
