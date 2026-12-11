@@ -58,6 +58,7 @@ require_once "php/dashboard.php";
                 <h2>Recent Workouts</h2>
                 <a href="#">View All</a>
             </div>
+            <?php if (mysqli_num_rows($viimeisimmat_treenit) > 0): ?>
                 <?php while ($treeni = mysqli_fetch_assoc($viimeisimmat_treenit)): ?>
                     <div class="workout-card">
                         <div>
@@ -69,9 +70,13 @@ require_once "php/dashboard.php";
                         </span>
                     </div>
                 <?php endwhile; ?>
+            <?php else: ?>
+                <p>No recent workouts.</p>
+            <?php endif; ?>
         </section>
         <section class="muscle-groups">
             <h2>Muscle Groups</h2>
+            <?php if (mysqli_num_rows($lihasten_treenimaara) > 0): ?>
             <?php while ($lihasryhma = mysqli_fetch_assoc($lihasten_treenimaara)): ?>
                 <?php
                 $sarjamaara = $lihasryhma['sarjoja'];
@@ -93,6 +98,9 @@ require_once "php/dashboard.php";
                     </div>
                 </div>
             <?php endwhile; ?>
+            <?php else: ?>
+                <p>No muscle group data.</p>
+            <?php endif; ?>
         </section>
         </div>
         </main>
