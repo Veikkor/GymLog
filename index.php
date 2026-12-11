@@ -45,11 +45,11 @@ require_once "php/dashboard.php";
             </div>
             <div class="stat-card">
                 <h3>Total Sets</h3>
-                <p>120</p>
+                <p><?php echo $sarjat_yhteensa; ?></p>
             </div>
             <div class="stat-card">
                 <h3>Workouts this week</h3>
-                <p>4</p>
+                <p><?php echo $treenit_viikko; ?></p>
             </div>
         </section>
         <div class="dashboard-content"> 
@@ -58,29 +58,17 @@ require_once "php/dashboard.php";
                 <h2>Recent Workouts</h2>
                 <a href="#">View All</a>
             </div>
-            <div class="workout-card">
-                <div>
-                    <h3>Push Day</h3>
-                    <p>December 8, 2026</p>
-                </div>
-                <span>12 Sets</span>
-            </div>
-
-            <div class="workout-card">
-                <div>
-                    <h3>Pull Day</h3>
-                    <p>December 6, 2026</p>
-                </div>
-                <span>15 Sets</span>
-            </div>
-
-            <div class="workout-card">
-                <div>
-                    <h3>Leg Day</h3>
-                    <p>December 4, 2026</p>
-                </div>
-                <span>18 Sets</span>
-            </div>
+                <?php while ($treeni = mysqli_fetch_assoc($viimeisimmat_treenit)): ?>
+                    <div class="workout-card">
+                        <div>
+                            <h3><?php echo htmlspecialchars($treeni['treeni_nimi']); ?></h3>
+                            <p><?php echo date('F j, Y', strtotime($treeni['paivamaara'])); ?></p>
+                        </div>
+                        <span>
+                            <?php echo $treeni['sarjoja']; ?> Sets
+                        </span>
+                    </div>
+                <?php endwhile; ?>
         </section>
         <section class="muscle-groups">
             <h2>Muscle Groups</h2>
