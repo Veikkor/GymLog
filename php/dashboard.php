@@ -60,25 +60,18 @@ $lihasten_treenimaara = mysqli_query($yhteys, "
     lihasryhmat.nimi,
     COUNT(sarjat.id) AS sarjoja
     FROM liikkeet
-
     JOIN liike_lihasryhmat
         ON liikkeet.id = liike_lihasryhmat.liike_id
-
     JOIN lihasryhmat
         ON liike_lihasryhmat.lihasryhma_id = lihasryhmat.id
-
     JOIN treenin_liikkeet
         ON liikkeet.id = treenin_liikkeet.liike_id
-
     JOIN sarjat
         ON treenin_liikkeet.id = sarjat.treenin_liike_id
-
     JOIN treenit
         ON treenin_liikkeet.treeni_id = treenit.id
-
     WHERE treenit.paivamaara >= '$kuukauden_alku'
     AND treenit.paivamaara < '$ensi_kuukauden_alku'
-
     GROUP BY lihasryhmat.id, lihasryhmat.nimi;
 ");
 if (!$lihasten_treenimaara) {

@@ -1,3 +1,12 @@
+html, body {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
 * {
     margin: 0;
     padding: 0;
@@ -6,6 +15,7 @@
 main {
     width: 100%;
     padding: 40px 30px;
+    flex: 1;
 }
 body {
     background-color: #101522;
