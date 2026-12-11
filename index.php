@@ -72,37 +72,27 @@ require_once "php/dashboard.php";
         </section>
         <section class="muscle-groups">
             <h2>Muscle Groups</h2>
-            <div class="muscle-card">
-            <div class="muscle-info">
-                <h3>Chest</h3>
-                <span>80%</span>
-            </div>
-
-            <div class="progress-bar">
-            <div class="progress-fill" style="width: 80%;"></div>
-            </div>
-            </div>
-            <div class="muscle-card">
-            <div class="muscle-info">
-                <h3>Back</h3>
-                <span>65%</span>
-            </div>
-
-            <div class="progress-bar">
-            <div class="progress-fill" style="width: 65%;"></div>
-            </div>
-            </div>
-
-            <div class="muscle-card">
-            <div class="muscle-info">
-                <h3>Shoulders</h3>
-                <span>45%</span>
-            </div>
-
-            <div class="progress-bar">
-            <div class="progress-fill" style="width: 45%;"></div>
-            </div>
-            </div>
+            <?php while ($lihasryhma = mysqli_fetch_assoc($lihasten_treenimaara)): ?>
+                <?php
+                $sarjamaara = $lihasryhma['sarjoja'];
+                if ($suurin_sarjamaara > 0) {
+                    $prosentti = ($sarjamaara / $suurin_sarjamaara) * 100;
+                } else {
+                    $prosentti = 0;
+                }
+                ?>
+                <div class="muscle-card">
+                    <div class="muscle-info">
+                        <h3><?php echo htmlspecialchars($lihasryhma['nimi']); ?></h3>
+                        <span><?php echo round($prosentti); ?>%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill"
+                            style="width: <?php echo $prosentti; ?>%;">
+                        </div>
+                    </div>
+                </div>
+            <?php endwhile; ?>
         </section>
         </div>
         </main>
