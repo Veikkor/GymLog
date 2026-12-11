@@ -16,7 +16,11 @@ Mitä tein: Tein dashboardin html rakenteen suurinpiirtein valmiiksi ja aloin li
 Mitä opin: html-koodista lisää ja php-tietokanta yhteyden tekemisestä
 Ongelmat ja ratkaisut: xamppi rupes jotain vittuilemaan ja ei suostunut enää avaamaan sivuja
 
-
+Pe 10.12.
+Tunnit: 5
+Mitä tein: sain tehtyä tietokanta haut dashboardissa oleville tiedoille
+Mitä opin: tietokantahakujen tekemisestä ja php-kirjoittamisesta
+Ongelmat ja ratkaisut: tietokanta haku php:llä on todella haastavaa joissain tilanteissa, varsinkin esim recent workouts ja muscle groups osioissa, jouduin kertaamaan paljon
 
 
 
