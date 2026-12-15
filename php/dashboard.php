@@ -93,3 +93,27 @@ if (!$liikkeet) {
     die("Tietokantakysely epäonnistui: " . mysqli_error($yhteys));
 }
 ?>
+<?php
+require_once "db.php";
+$treenien_liikkeet = mysqli_query($yhteys, "
+    SELECT
+        treenin_liikkeet.treeni_id,
+        treenin_liikkeet.id AS treenin_liike_id,
+        liikkeet.nimi,
+        sarjat.sarjanumero,
+        sarjat.paino_kg,
+        sarjat.toistot
+    FROM treenin_liikkeet
+    JOIN liikkeet
+        ON treenin_liikkeet.liike_id = liikkeet.id
+    JOIN sarjat
+        ON treenin_liikkeet.id = sarjat.treenin_liike_id
+    ORDER BY
+        treenin_liikkeet.treeni_id,
+        treenin_liikkeet.jarjestys,
+        sarjat.sarjanumero
+");
+if (!$treenien_liikkeet) {
+    die("Tietokantakysely epäonnistui: " . mysqli_error($yhteys));
+}
+?>

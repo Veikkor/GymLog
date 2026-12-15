@@ -49,6 +49,8 @@ body {
     align-items: center;
     width: 100%;
     transition: 0.2s;
+    cursor: pointer;
+    flex-wrap: wrap;
 }
 .workout-card:hover {
     background-color: #222e42;
@@ -67,6 +69,27 @@ body {
     color: #a18bff;
     font-size: 13px;
     font-weight: bold;
+}
+.workout-card.open {
+    border-color: #a18bff;
+    background-color: #222e42;
+}
+.workout-details {
+    display: none;
+    width: 100%;
+    flex-basis: 100%;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #3a4a6a;
+}
+.workout-card.open .workout-details {
+    display: block;
+}
+.workout-details p {
+    color:#ffffff;
+    font-size: 14px;
+    padding: 10px 0;
+    margin: 0;
 }
 
 

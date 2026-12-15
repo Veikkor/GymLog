@@ -87,7 +87,7 @@ require_once "php/dashboard.php";
             </div>
             <?php if (mysqli_num_rows($viimeisimmat_treenit) > 0): ?>
                 <?php while ($treeni = mysqli_fetch_assoc($viimeisimmat_treenit)): ?>
-                    <div class="workout-card">
+                    <div class="workout-card" onclick="toggleWorkout(this)">
                         <div>
                             <h3><?php echo htmlspecialchars($treeni['treeni_nimi']); ?></h3>
                             <p><?php echo date('F j, Y', strtotime($treeni['paivamaara'])); ?></p>
@@ -95,6 +95,39 @@ require_once "php/dashboard.php";
                         <span>
                             <?php echo $treeni['sarjoja']; ?> Sets
                         </span>
+                         <div class="workout-details">
+                             <?php
+                            $treeni_id = (int)$treeni['id'];
+                            $treenin_sisalto = mysqli_query($yhteys, "
+                                SELECT
+                                    liikkeet.nimi,
+                                    sarjat.sarjanumero,
+                                    sarjat.paino_kg,
+                                    sarjat.toistot
+                                FROM treenin_liikkeet
+                                JOIN liikkeet
+                                    ON treenin_liikkeet.liike_id = liikkeet.id
+                                JOIN sarjat
+                                    ON treenin_liikkeet.id = sarjat.treenin_liike_id
+                                WHERE treenin_liikkeet.treeni_id = $treeni_id
+                                ORDER BY
+                                    treenin_liikkeet.jarjestys,
+                                    sarjat.sarjanumero
+                            ");
+
+                            if (!$treenin_sisalto) {
+                                die("Tietokantakysely epäonnistui: " . mysqli_error($yhteys));
+                            }
+                            ?>
+                            <?php while ($sarja = mysqli_fetch_assoc($treenin_sisalto)): ?>
+                                <p>
+                                    <?php echo htmlspecialchars($sarja['nimi']); ?>
+                                    - Set <?php echo $sarja['sarjanumero']; ?>:
+                                    <?php echo htmlspecialchars($sarja['paino_kg']); ?> kg x
+                                    <?php echo $sarja['toistot']; ?> reps
+                                </p>
+                            <?php endwhile; ?>
+                        </div>
                     </div>
                 <?php endwhile; ?>
             <?php else: ?>

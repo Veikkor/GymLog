@@ -133,3 +133,7 @@ addExerciseButton.addEventListener('click', function() {
     selectedExercises.appendChild(exerciseCard);
         exerciseIndex++;
 });
+
+function toggleWorkout(card) {
+    card.classList.toggle('open');
+}
