@@ -33,9 +33,22 @@ require_once "php/dashboard.php";
                 <p>Track your workouts and progress with ease.</p>
             </div>
             <div class="welcome-actions">
-                <button class="new-workout-btn">
-                    + New Workout
-                </button>
+                <section class="new-workout">
+                    <h2>Add New Workout</h2>
+                    <form>
+                        <div class="form-group">
+                            <label for="workout-name">Workout Name</label>
+                            <input type="text" id="treeni_nimi" name="treeni_nimi" placeholder="E.g. push day" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="paivamaara">Date</label>
+                            <input type="date" id="paivamaara" name="paivamaara" required>
+                        </div>
+                        <button type="button" class="new-workout-button">
+                            + Add Workout
+                        </button>
+                    </form>
+                </section>        
             </div>
         </section>
         <section class="overview">
@@ -71,7 +84,7 @@ require_once "php/dashboard.php";
                     </div>
                 <?php endwhile; ?>
             <?php else: ?>
-                <p>No recent workouts.</p>
+                <p class="no-data">No recent workouts.</p>
             <?php endif; ?>
         </section>
         <section class="muscle-groups">
@@ -99,7 +112,7 @@ require_once "php/dashboard.php";
                 </div>
             <?php endwhile; ?>
             <?php else: ?>
-                <p>No muscle group data.</p>
+                <p class="no-data">No muscle group data.</p>
             <?php endif; ?>
         </section>
         </div>

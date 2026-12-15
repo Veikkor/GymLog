@@ -123,6 +123,14 @@ body {
 
 
 
+.no-data{
+    text-align: center;
+    color: #929bb1;
+    font-size: 16px;
+}
+
+
+
 
 
 .recent-workouts,
@@ -200,12 +208,51 @@ body {
 
 
 
+.new-workout {
+    background-color: #151d2c;
+    padding: 25px;
+    border: 1px solid #303b50;
+    border-radius: 15px;
+    margin-top: 30px;
+}
+.new-workout h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: #a18bff;
 
-
-
-
-
-.new-workout-btn {
+}
+.new-workout form{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.form-group label{
+    color: #929bb1;
+    font-size: 14px;
+    font-weight: 800;
+}
+.form-group input{
+    background-color: #1b2435;
+    color: #f1f2fa;
+    border: 1px solid #3a4a6a;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+}
+.form-group input:focus {
+    border-color: #a18bff;
+}
+.form-group input::placeholder {
+    color: #68748c;
+}
+.new-workout-button {
     background-color: #a18bff;
     color: #101522;
     border: none;
@@ -217,10 +264,17 @@ body {
     cursor: pointer;
     transition: 0.2s;
 }
-.new-workout-btn:hover {
+.new-workout-button:hover {
     background-color: #b6a5ff;
     transform: translateY(-2px);
 }
+
+
+
+
+
+
+
 .welcome {
     display: flex;
     justify-content: space-between;
