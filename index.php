@@ -35,7 +35,7 @@ require_once "php/dashboard.php";
             <div class="welcome-actions">
                 <section class="new-workout">
                     <h2>Add New Workout</h2>
-                    <form>
+                    <form method="post">
                         <div class="form-group">
                             <label for="workout-name">Workout Name</label>
                             <input type="text" id="treeni_nimi" name="treeni_nimi" placeholder="E.g. push day" required>
@@ -44,9 +44,23 @@ require_once "php/dashboard.php";
                             <label for="paivamaara">Date</label>
                             <input type="date" id="paivamaara" name="paivamaara" required>
                         </div>
+                        <div class="form-group">
+                            <label for="liike_id">Exercise</label>
+                            <select id="liike_id" name="liike_id" required>
+                                <option value="">Select an exercise</option>
+                                <?php while ($liike = mysqli_fetch_assoc($liikkeet)): ?>
+                                    <option value="<?php echo $liike['id']; ?>"><?php echo htmlspecialchars($liike['nimi']); ?></option>
+                                <?php endwhile; ?>
+                            </select>
+                        </div>
                         <button type="button" class="new-workout-button">
                             + Add Workout
                         </button>
+                        <div id="selected-exercises">
+                            <button type="submit" class="save-workout-button">
+                            Save Workout
+                            </button>
+                        </div>
                     </form>
                 </section>        
             </div>

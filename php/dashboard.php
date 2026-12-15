@@ -86,3 +86,10 @@ while ($lihasryhma = mysqli_fetch_assoc($lihasten_treenimaara)) {
 }
 mysqli_data_seek($lihasten_treenimaara, 0);
 ?>
+<?php
+require_once "db.php";
+$liikkeet = mysqli_query($yhteys, "SELECT * FROM liikkeet");
+if (!$liikkeet) {
+    die("Tietokantakysely epäonnistui: " . mysqli_error($yhteys));
+}
+?>

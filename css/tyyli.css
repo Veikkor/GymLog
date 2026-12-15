@@ -272,6 +272,19 @@ body {
 
 
 
+.form-group select {
+    background-color: #1b2435;
+    color: #f1f2fa;
+    border: 1px solid #3a4a6a;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+}
+
+
+
 
 
 
@@ -309,6 +322,103 @@ body {
 .section-header a:hover {
     color: #b6a5ff;
 }
+
+
+
+
+
+
+.exercise-item {
+    background-color: #1b2435;
+    border: 1px solid #3a4a6a;
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 5px;
+    transition: 0.2s;
+}
+.exercise-item:hover {
+    border-color: #a18bff;
+    background-color: #222e42;
+}
+.exercise-item h3 {
+    color: #f1f2fa;
+    font-size: 17px;
+    margin: 0;
+}
+.sets-container {
+    margin-top: 20px;
+}
+.set-row {
+    display: grid;
+    grid-template-columns: 0.5fr 1fr 1fr;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+}
+.set-row span {
+    color: #929bb1;
+    font-size: 13px;
+}
+.set-row input {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #151d2c;
+    color: #f1f2fa;
+    border: 1px solid #3a4a6a;
+    border-radius: 7px;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 14px;
+}
+.set-row input:focus {
+    outline: none;
+    border-color: #a18bff;
+}
+.add-set-button {
+    background: none;
+    color: #a18bff;
+    border: 1px solid #3a4a6a;
+    border-radius: 7px;
+    padding: 9px 14px;
+    margin-top: 12px;
+    font-family: inherit;
+}
+.add-set-button:hover {
+    border-color: #a18bff;
+}
+.remove-exercise-button {
+    background: none;
+    color: #a18bff;
+    border: 1px solid #3a4a6a;
+    border-radius: 7px;
+    padding: 9px 14px;
+    margin-top: 12px;
+    font-family: inherit;
+}
+.remove-exercise-button:hover {
+    border-color: #a18bff;
+}
+.save-workout-button {
+    background: none;
+    color: #a18bff;
+    border: 1px solid #3a4a6a;
+    border-radius: 7px;
+    padding: 9px 14px;
+    margin-top: 1px;
+    font-family: inherit;
+    width: 100%;
+}
+.save-workout-button:hover {
+    border-color: #a18bff;
+}
+.exercise-buttons {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    margin-top: 12px;
+}
+
+
 
 
 
