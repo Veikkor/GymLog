@@ -22,7 +22,11 @@ Mitä tein: sain tehtyä tietokanta haut dashboardissa oleville tiedoille
 Mitä opin: tietokantahakujen tekemisestä ja php-kirjoittamisesta
 Ongelmat ja ratkaisut: tietokanta haku php:llä on todella haastavaa joissain tilanteissa, varsinkin esim recent workouts ja muscle groups osioissa, jouduin kertaamaan paljon
 
-
+Ti 15.12.
+Tunnit: 8
+Mitä tein: Lisäsin treenien lisäys mahdollisuuden sivulle, käyttäjä valitsee tehdyt treeniliikkeet, niissä tehdyt setit ja seteissä käytetyt painot. Treeni tallentuu tietokantaan ja sitten näytetään sivulla
+Mitä opin: Opin lisää css-tyylittelystä ja tietokantojen hyödyntämisestä
+Ongelmat ja ratkaisut:  Oli todella paljon javascriptia, jota en ole opetellut yhtään, sain tehtyä tarvittavat asiat AI:n avulla
 
 
 Yhteenveto
