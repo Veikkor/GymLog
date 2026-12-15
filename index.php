@@ -35,7 +35,7 @@ require_once "php/dashboard.php";
             <div class="welcome-actions">
                 <section class="new-workout">
                     <h2>Add New Workout</h2>
-                    <form method="post">
+                    <form method="post" action="php/tallennatreeni.php">
                         <div class="form-group">
                             <label for="workout-name">Workout Name</label>
                             <input type="text" id="treeni_nimi" name="treeni_nimi" placeholder="E.g. push day" required>

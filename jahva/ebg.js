@@ -20,12 +20,14 @@ setInterval(updateClock, 1000);
 const addExerciseButton = document.querySelector('.new-workout-button');
 const exerciseSelect = document.getElementById('liike_id');
 const selectedExercises = document.getElementById('selected-exercises');
+    let exerciseIndex = 0;
 addExerciseButton.addEventListener('click', function() {
 
     const selectedOption = exerciseSelect.options[exerciseSelect.selectedIndex];
 
     const exerciseId = exerciseSelect.value;
     const exerciseName = selectedOption.textContent;
+    const currentExerciseIndex = exerciseIndex;
 
     if (exerciseId === '') {
         alert('Please select an exercise!');
@@ -34,6 +36,11 @@ addExerciseButton.addEventListener('click', function() {
 
     const exerciseCard = document.createElement('div');
     exerciseCard.classList.add('exercise-item');
+        const exerciseIdInput = document.createElement('input');
+        exerciseIdInput.type = 'hidden';
+        exerciseIdInput.name = `liikkeet[${exerciseIndex}][liike_id]`;
+        exerciseIdInput.value = exerciseId;
+        exerciseCard.appendChild(exerciseIdInput);
 
     const exerciseTitle = document.createElement('h3');
     exerciseTitle.textContent = exerciseName;
@@ -71,11 +78,16 @@ addExerciseButton.addEventListener('click', function() {
 
             const firstSet = document.createElement('div');
             firstSet.classList.add('set-row');
-
+            
             firstSet.innerHTML = `
                 <span>1</span>
-                <input type="number" placeholder="0" min="0" step="0.5">
-                <input type="number" placeholder="0" min="1">
+                <input type="number"
+                    name="liikkeet[${exerciseIndex}][sarjat][1][paino_kg]"
+                    placeholder="0" min="0" step="0.5" required>
+
+                <input type="number"
+                    name="liikkeet[${exerciseIndex}][sarjat][1][toistot]"
+                    placeholder="0" min="1" required>
             `;
 
             setsContainer.appendChild(firstSet);
@@ -95,8 +107,13 @@ addExerciseButton.addEventListener('click', function() {
 
                 newSet.innerHTML = `
                     <span>${setNumber}</span>
-                    <input type="number" placeholder="0" min="0" step="0.5">
-                    <input type="number" placeholder="0" min="1">
+                    <input type="number"
+                        name="liikkeet[${currentExerciseIndex}][sarjat][${setNumber}][paino_kg]"
+                        placeholder="0" min="0" step="0.5" required>
+
+                    <input type="number"
+                        name="liikkeet[${currentExerciseIndex}][sarjat][${setNumber}][toistot]"
+                        placeholder="0" min="1" required>
                 `;
 
                 setsContainer.appendChild(newSet);
@@ -114,5 +131,5 @@ addExerciseButton.addEventListener('click', function() {
             exerciseCard.appendChild(exerciseButtons);
 
     selectedExercises.appendChild(exerciseCard);
-
+        exerciseIndex++;
 });
