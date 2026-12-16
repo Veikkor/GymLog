@@ -64,13 +64,11 @@ Olen käyttänyt tekoälyä projektissa tukena, assistanttina ja suunniteluapuna
 
 Tekoälyä on käytetty esimerkiksi:
 - Työn pohjan suunnitteluun, Ai auttoi minua tekemään työnjärjestyksestä sujuvaa
-- Ai auttoi minua rakentamaan ja tekemään tietokannan fiksusti, jotta tietokantahaut olisivat helppoja ja fiksuja, sekä myös esim lihasryhmien ja liikkeiden määrittelemiseen
+- Ai auttoi minua rakentamaan ja tekemään tietokannan fiksusti, jotta tietokantahaut olisivat helppoja ja fiksuja, sekä myös esim lihasryhmien ja liikkeiden määrittelemiseen, jotta ei tarvinnut itse kirjoittaa monta sataa riviä samanlaista koodia
 - Css-mobiili näkymän rakentaminen. Auttoi hyvien värien, padding ja esim. text-size kanssa.
 - Apua tietokantahauissa recent workouts sekä muscle groups osioissa.
 - SQL-kyselyiden suunnitteluun ja oikeanlaisuuteen
-- PHP- ja JavaScript-koodin ymmärtämiseen
 - Javascript kirjoittamiseen, esim. digitaalinen kello ja add workout toiminnassa
-- Virheiden etsimiseen
 - Kohtien joita en ymmärrä selittämiseen, esim juuri muista töistä mallien ottamisessa
 - Ulkoasun suunnitteluun ja tyylittelyyn, esim generoimaan erilaisia kuvia dashboardeista mitä voisi tehdä
 - Käytin paljon apuna vanhoja projekteja ja otin niistä mallia, kuten autonvuokraus
