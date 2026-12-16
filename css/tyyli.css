@@ -1,7 +1,6 @@
 html, body {
     min-height: 100%;
 }
-
 body {
     min-height: 100vh;
     display: flex;
@@ -24,7 +23,16 @@ body {
     min-height: 100vh;
 }
 
+.ebg {
+    font-size: 10px;
+    color:#a18bff;
+    font-weight: 800;
+    border: 1px solid #55427d;
+    border-radius: 12px;
+    padding: 5px 8px;
+    background-color: #292344;
 
+}
 
 .recent-workouts {
 }
@@ -460,7 +468,7 @@ header {
 }
 nav {
     display: flex;
-    gap: 65px;
+    gap: 55px;
 }
 nav a {
     color: #929bb1;

@@ -21,6 +21,7 @@ require_once "php/dashboard.php";
         </div>
         <nav>
             <a href="#dashboard" class="active">Dashboard</a>
+            <span class="ebg">COMING SOON --></span>            
             <a href="#workouts">Workouts</a>
             <a href="#progress">Progress</a>
             <a href="#settings">Settings</a>
