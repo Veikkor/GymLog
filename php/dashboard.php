@@ -88,7 +88,18 @@ mysqli_data_seek($lihasten_treenimaara, 0);
 ?>
 <?php
 require_once "db.php";
-$liikkeet = mysqli_query($yhteys, "SELECT * FROM liikkeet");
+$liikkeet = mysqli_query($yhteys, "
+    SELECT
+        liikkeet.id,
+        liikkeet.nimi,
+        GROUP_CONCAT(lihasryhmat.nimi SEPARATOR ', ') AS lihasryhmat
+    FROM liikkeet
+    LEFT JOIN liike_lihasryhmat
+        ON liikkeet.id = liike_lihasryhmat.liike_id
+    LEFT JOIN lihasryhmat
+        ON liike_lihasryhmat.lihasryhma_id = lihasryhmat.id
+    GROUP BY liikkeet.id
+");
 if (!$liikkeet) {
     die("Tietokantakysely epäonnistui: " . mysqli_error($yhteys));
 }

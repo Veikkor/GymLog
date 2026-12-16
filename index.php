@@ -50,7 +50,7 @@ require_once "php/dashboard.php";
                             <select id="liike_id" name="liike_id" required>
                                 <option value="">Select an exercise</option>
                                 <?php while ($liike = mysqli_fetch_assoc($liikkeet)): ?>
-                                    <option value="<?php echo $liike['id']; ?>"><?php echo htmlspecialchars($liike['nimi']); ?></option>
+                                    <option value="<?php echo $liike['id']; ?>"><?php echo htmlspecialchars($liike['nimi'] . ' (' . $liike['lihasryhmat'] . ')'); ?></option>
                                 <?php endwhile; ?>
                             </select>
                         </div>
@@ -104,7 +104,8 @@ require_once "php/dashboard.php";
                                     liikkeet.nimi,
                                     sarjat.sarjanumero,
                                     sarjat.paino_kg,
-                                    sarjat.toistot
+                                    sarjat.toistot,
+                                    treenin_liikkeet.liike_id
                                 FROM treenin_liikkeet
                                 JOIN liikkeet
                                     ON treenin_liikkeet.liike_id = liikkeet.id
@@ -115,14 +116,35 @@ require_once "php/dashboard.php";
                                     treenin_liikkeet.jarjestys,
                                     sarjat.sarjanumero
                             ");
-
                             if (!$treenin_sisalto) {
                                 die("Tietokantakysely epäonnistui: " . mysqli_error($yhteys));
                             }
                             ?>
-                            <?php while ($sarja = mysqli_fetch_assoc($treenin_sisalto)): ?>
+                            <?php 
+                            while ($sarja = mysqli_fetch_assoc($treenin_sisalto)):
+
+                            $liike_id = $sarja['liike_id'];
+                            $tiering = mysqli_query($yhteys, "
+                            select
+                                lihasryhmat.nimi,
+                                liike_lihasryhmat.tier
+                            from liike_lihasryhmat
+                            join lihasryhmat
+                                on liike_lihasryhmat.lihasryhma_id = lihasryhmat.id
+                            where liike_lihasryhmat.liike_id = $liike_id
+                            ");
+                            ?>
                                 <p>
                                     <?php echo htmlspecialchars($sarja['nimi']); ?>
+                                    <?php while($lihas = mysqli_fetch_assoc($tiering)): ?>
+                                       ( <?php echo htmlspecialchars($lihas['nimi']); ?> , 
+                                        <span class="tiering">
+                                            <?php echo htmlspecialchars($lihas['tier']); ?> 
+                                        </span>
+                                        )
+                                    <?php endwhile; ?>
+                                </p>
+                                <p>
                                     - Set <?php echo $sarja['sarjanumero']; ?>:
                                     <?php echo htmlspecialchars($sarja['paino_kg']); ?> kg x
                                     <?php echo $sarja['toistot']; ?> reps
