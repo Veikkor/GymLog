@@ -150,5 +150,3 @@ Backlog
     - Saliliikkeiden määritteleminen (1h)
     - Suunnitelma (1h)
     - Oppimispäiväkirja (10 min)
-    AI-käyttö
-    - Tietokannan rakentamiseen

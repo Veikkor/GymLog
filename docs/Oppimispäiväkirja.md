@@ -30,7 +30,7 @@ Ongelmat ja ratkaisut:  Oli todella paljon javascriptia, jota en ole opetellut y
 
 
 Yhteenveto
-Mitä opin kokonaisuudessaan:
-Mikä onnistui, mikä ei:
-Pitikö aikatauluarvio paikkansa:
-Mitä tekisin toisin:
+Mitä opin kokonaisuudessaan: Opin todella paljon lisää tietokantahauista ja php sekä mysql käytöstä. Opin Myös paljon siitä miten tälläistä projektia kannattaa alkaa lähestyä, kuinka tärkeää suunnitelma on, pohjan rakentaminen hyvin jotta työn edistäminen on helppoa ja suoraviivaista yms.
+Mikä onnistui, mikä ei: Omasta mielestä sivun ulkoasu  ja työn/dashboardin kompaktimaisuus onnistuivat hyvin, mutta sitten taas aika-arviot eivät hirveän hyvin.
+Pitikö aikatauluarvio paikkansa: Ei, monessa asiassa meni paljon kauemmin kuin mitä olin suunnitellut. Monta kertaa projektin aikana tapahtui niin, että kun olisi pitänyt alkaa tekemään jotain kohtaa, huomasin että en osaa tehdä sitä, joten jouduin ekana opettelamaan asiaa jopa pari tuntia, ennen kun pystyin oikeasti alkaa tekemään kohtaa.
+Mitä tekisin toisin: Päivittäisin testipäiväkirjaa työn edetessä ja jokaisen kohdan valmistuttua, jotta se etenee samaa vauhtia kun itse työ.

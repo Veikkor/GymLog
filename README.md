@@ -83,5 +83,6 @@ Tekoälyä on käytetty esimerkiksi:
 - Kirjautuminen sivustolle
 - Activity osio, kalenteri jossa vaikka vihreällä näkyy treenatut päivät ja harmaana välipäivät
 - Määritellä lisää liikkeitä mitä voi tehdä ja esimerkiksi kertoa lisätiedot liikkeelle, että mitä lihasta jokainen liike tekee.
+- Aika-arvion parannus, monta kertaa projektin aikana tapahtui niin, että kun olisi pitänyt alkaa tekemään jotain kohtaa, huomasin että en osaa tehdä sitä, joten jouduin ekana opettelamaan asiaa jopa pari tuntia, ennen kun pystyin tehdä kohdan valmiiksi
 
-Työ on nyt vasta aika keskeneräinen ja alkeellinen jos verrataan siihen mitä tarkoituksena koko gymlogin pitäisi tehdä. Aion todennäköisesti omalla ajalla jatkaa gymlogin päivittelyä oman jaksamisen ja ajan mukaan
+**Työ on nyt vasta aika keskeneräinen ja alkeellinen jos verrataan siihen mitä tarkoituksena koko gymlogin pitäisi tehdä. Aion todennäköisesti omalla ajalla jatkaa gymlogin päivittelyä oman jaksamisen ja ajan mukaan**
